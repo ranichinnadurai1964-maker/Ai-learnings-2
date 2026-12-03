@@ -1,0 +1,6 @@
+{
+  "name": "Apex Pitch Academy & Gear",
+  "description": "UEFA A-Licensed football development academy, Coach Mateo Vance credentials, custom player gear store, and 3-step session booking checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

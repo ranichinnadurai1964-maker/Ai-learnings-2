@@ -1,0 +1,682 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session Booking &amp; Checkout — Apex Pitch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f97ff1135f67459f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#A3E635',
+        'on-accent': '#121F00',
+        'charcoal': '#141B2B',
+        'on-charcoal': '#F9F9FF',
+        'success': '#056C4D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#00543B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B6E4F',
+        'light-on-primary-container': '#98EDC6',
+        'light-secondary': '#446900',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B2F746',
+        'light-on-secondary-container': '#213600',
+        'light-tertiary': '#793230',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#141B2B',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D3DAEF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#E9EDFF',
+        'light-surface-container-high': '#E1E8FD',
+        'light-surface-container-highest': '#DCE2F7',
+        'light-on-surface': '#141B2B',
+        'light-surface-variant': '#DAE5DD',
+        'light-on-surface-variant': '#3F4943',
+        'light-outline': '#6F7A73',
+        'light-outline-variant': '#BEC9C1',
+        'light-inverse-surface': '#293040',
+        'light-inverse-on-surface': '#EDF0FF',
+        'dark-primary': '#83D7B1',
+        'dark-on-primary': '#003826',
+        'dark-primary-container': '#0B6E4F',
+        'dark-on-primary-container': '#98EDC6',
+        'dark-secondary': '#9DDF2E',
+        'dark-on-secondary': '#213600',
+        'dark-secondary-container': '#446900',
+        'dark-on-secondary-container': '#D4FF93',
+        'dark-tertiary': '#FFB3AF',
+        'dark-on-tertiary': '#5A1A1A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0C1322',
+        'dark-on-background': '#DCE2F7',
+        'dark-surface': '#0C1322',
+        'dark-surface-dim': '#0C1322',
+        'dark-surface-bright': '#323949',
+        'dark-surface-container-lowest': '#070E1D',
+        'dark-surface-container-low': '#141B2B',
+        'dark-surface-container': '#191F2F',
+        'dark-surface-container-high': '#232A3A',
+        'dark-surface-container-highest': '#2E3545',
+        'dark-on-surface': '#DCE2F7',
+        'dark-surface-variant': '#3F4943',
+        'dark-on-surface-variant': '#BEC9C1',
+        'dark-outline': '#88938C',
+        'dark-outline-variant': '#3F4943',
+        'dark-inverse-surface': '#DCE2F7',
+        'dark-inverse-on-surface': '#293040',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Afacad Flux"', 'sans-serif'],
+        'label': ['"Afacad Flux"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-md': ['40px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&amp;family=Afacad+Flux:wght@400;600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-40 bg-charcoal text-on-charcoal border-b border-light-outline/30">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../apex-pitch-academy/ApexPitchAcademy.html" class="shrink-0 inline-flex items-center gap-gutter-xs min-h-10 px-gutter-sm py-1 rounded text-on-charcoal/90 hover:text-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Back to Academy</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-accent text-on-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_soccer</span>
+          </span>
+          <span class="font-display text-headline-md uppercase tracking-tight text-on-charcoal" data-design-text-token="headline-md">Apex Pitch Checkout</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-gutter-xs text-accent font-label text-label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+          <span data-design-text-token="label-sm">Encrypted Booking</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-xl md:py-12">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+
+        <!-- Interactive Stepper -->
+        <nav aria-label="Checkout progress" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+          <ol class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+            <li>
+              <button type="button" data-step-jump="1" class="step-pill w-full flex items-center gap-gutter-sm p-gutter-sm rounded bg-light-primary text-light-on-primary text-left transition-colors duration-state-change">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-accent text-on-accent font-mono text-label-sm shrink-0">1</span>
+                <div class="flex flex-col leading-tight">
+                  <span class="font-label text-label-lg">Session &amp; Gear</span>
+                  <span class="font-body text-body-sm opacity-85">Verify slot &amp; kit</span>
+                </div>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-step-jump="2" class="step-pill w-full flex items-center gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low text-light-on-surface text-left transition-colors duration-state-change">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-highest text-light-on-surface font-mono text-label-sm shrink-0">2</span>
+                <div class="flex flex-col leading-tight">
+                  <span class="font-label text-label-lg">Athlete &amp; Guardian</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Player &amp; safety info</span>
+                </div>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-step-jump="3" class="step-pill w-full flex items-center gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low text-light-on-surface text-left transition-colors duration-state-change">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-highest text-light-on-surface font-mono text-label-sm shrink-0">3</span>
+                <div class="flex flex-col leading-tight">
+                  <span class="font-label text-label-lg">Payment &amp; Confirm</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Instant confirmation</span>
+                </div>
+              </button>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Main Two-Column Checkout Grid -->
+        <div id="checkout-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Active Step Panels -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- STEP 1: Session & Gear Selection -->
+            <section id="step-1-panel" class="p-gutter-lg md:p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary">Step 1 of 3</span>
+                <h1 class="font-headline text-headline-lg text-light-on-surface">Select Training Session &amp; Optional Gear</h1>
+                <p class="font-body text-body-md text-light-on-surface-variant">Choose your upcoming pitch slot and customize any equipment to bring to your first session.</p>
+              </div>
+
+              <!-- Session Picker -->
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-lg text-light-on-surface">Training Session Slot</span>
+                <div id="flow-session-list" class="flex flex-col gap-gutter-sm"></div>
+              </div>
+
+              <!-- Optional Gear Add-On Upsell -->
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmXh5rmN7SFQdLJvXzXgEqVxZeg9b_-9XQGdTMTaFt8tzxBSL5ku06ECn1fdn-sWdVjowgJZsrEnYcv_gfJfpQtCSK2BtIB2RfE6DeaB8oSHjoAtq7zOzaOY-XqVAWtDXMrjSB037x7oBuf2rWR-Fxd2-2_zxEjJtVmCl6-1dCOZVviaftMBLXHURKOL8Z6rK1pmCB-HkBkfMBFz2G9B9zN6ijXDZ8gpTPd3aqp3t0rm9tFr-jclBKYI8Z" alt="Trainee Starter Pack" class="w-16 h-16 rounded object-cover shrink-0 border border-light-outline-variant" data-stitch-original-src="fdbf6a4312222992===../../images/gear_starter_pack.jpg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="inline-flex self-start px-gutter-sm py-0.5 rounded-sm bg-accent text-on-accent font-label text-label-sm uppercase">Trainee Bundle • Save $24</span>
+                    <p class="font-title text-title-md text-light-on-surface">Add Trainee Starter Pack ($118.00)</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Jersey, Pro Grip Socks, Carbon Shin Guards &amp; 1L Bottle</p>
+                  </div>
+                </div>
+                <button id="toggle-starter-pack-btn" type="button" class="shrink-0 min-h-11 px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change">Add Bundle</button>
+              </div>
+
+              <div class="flex justify-end pt-gutter-sm border-t border-light-outline-variant">
+                <button type="button" data-go-step="2" class="min-h-12 px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change inline-flex items-center gap-gutter-sm">
+                  <span>Continue to Athlete Details</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- STEP 2: Athlete & Guardian Details -->
+            <section id="step-2-panel" class="hidden p-gutter-lg md:p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary">Step 2 of 3</span>
+                <h2 class="font-headline text-headline-lg text-light-on-surface">Athlete &amp; Parent / Student Details</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Used for pitchside check-in, age-group grouping, and SafeSport emergency contact.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">Player Full Name</span>
+                  <input id="flow-player-name" type="text" value="Lucas Alvarez" required class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">Age Group</span>
+                  <select id="flow-age-group" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value="School Kids U10–U14">School Kids U10–U14</option>
+                    <option value="High School U15–U18">High School U15–U18</option>
+                    <option value="College / Elite (18–23)">College / Elite (18–23)</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">Parent or Athlete Email</span>
+                  <input id="flow-email" type="email" value="elena.alvarez@example.org" required class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">Mobile Phone (SMS Pitch Updates)</span>
+                  <input id="flow-phone" type="tel" value="(555) 284-9102" required class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">Current Skill Level</span>
+                  <select id="flow-skill" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value="Club / Travel Academy">Club / Travel Academy</option>
+                    <option value="Recreational / Developing">Recreational / Developing</option>
+                    <option value="Varsity / Collegiate">Varsity / Collegiate</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">Primary Position</span>
+                  <select id="flow-position" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value="Central Midfielder">Central Midfielder</option>
+                    <option value="Winger / Striker">Winger / Striker</option>
+                    <option value="Defender / Fullback">Defender / Fullback</option>
+                    <option value="Goalkeeper">Goalkeeper</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Medical / Coaching Notes (Optional)</span>
+                <textarea id="flow-notes" rows="2" placeholder="Allergies, recent ankle recovery, or specific technical goals..." class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+              </label>
+
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+                <button type="button" data-go-step="1" class="min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">Back</button>
+                <button type="button" data-go-step="3" class="min-h-12 px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change inline-flex items-center gap-gutter-sm">
+                  <span>Continue to Payment</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- STEP 3: Payment & Fulfillment -->
+            <section id="step-3-panel" class="hidden p-gutter-lg md:p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary">Step 3 of 3</span>
+                <h2 class="font-headline text-headline-lg text-light-on-surface">Gear Fulfillment &amp; Payment</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Pick up custom gear pitchside before warm-up or ship directly to your door.</p>
+              </div>
+
+              <!-- Fulfillment Selector -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Gear Fulfillment Method</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <button type="button" data-fulfill="pickup" class="fulfill-opt p-gutter-md rounded-md border-2 border-light-primary bg-light-surface-container-low text-left flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-title text-title-md text-light-on-surface">Pitchside Pickup</span>
+                      <span class="font-mono text-label-sm text-light-primary">FREE</span>
+                    </div>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Handed to you by Coach Mateo at check-in</span>
+                  </button>
+                  <button type="button" data-fulfill="shipping" class="fulfill-opt p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-left flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-title text-title-md text-light-on-surface">Standard Shipping</span>
+                      <span class="font-mono text-label-sm text-light-on-surface tabular-nums">$6.99</span>
+                    </div>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">2–4 business days tracked delivery</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Express Pay -->
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button id="express-apple-btn" type="button" class="min-h-11 px-gutter-md py-gutter-sm rounded bg-charcoal text-on-charcoal font-label text-label-lg flex items-center justify-center gap-gutter-xs hover:bg-light-inverse-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                  <span>Apple Pay</span>
+                </button>
+                <button id="express-gpay-btn" type="button" class="min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">payments</span>
+                  <span>Google Pay</span>
+                </button>
+              </div>
+
+              <!-- Segmented Card Inputs -->
+              <form id="payment-form" class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">Card Number</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-3 text-light-outline text-title-md" aria-hidden="true">credit_card</span>
+                    <input type="text" value="4242 4242 4242 4242" required class="w-full min-h-11 pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  </div>
+                </label>
+
+                <div class="grid grid-cols-3 gap-gutter-sm">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface">Expiry</span>
+                    <input type="text" value="09 / 28" required class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface">CVC</span>
+                    <input type="text" value="842" required class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface">ZIP</span>
+                    <input type="text" value="94107" required class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums">
+                  </label>
+                </div>
+
+                <div class="flex items-center justify-between pt-gutter-sm">
+                  <button type="button" data-go-step="2" class="min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">Back</button>
+                  <button id="pay-now-btn" type="submit" class="min-h-12 px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Pay $69.00 &amp; Confirm</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- Right Column: Sticky Order & Booking Summary -->
+          <aside class="lg:col-span-5 lg:sticky lg:top-24 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Booking &amp; Gear Summary</h2>
+
+            <!-- Selected Session Summary -->
+            <div id="summary-session-card" class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs"></div>
+
+            <!-- Gear Items -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Gear Bag Items</span>
+              <div id="summary-gear-list" class="flex flex-col gap-gutter-sm"></div>
+            </div>
+
+            <!-- Promo Code -->
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex items-center justify-between">
+                <label for="flow-promo-input" class="font-label text-label-sm text-light-on-surface-variant">Trainee Promo Code</label>
+                <button id="flow-quick-promo" type="button" class="font-mono text-label-sm text-light-primary hover:underline">Apply TRAINEE15</button>
+              </div>
+              <div class="flex gap-gutter-xs">
+                <input id="flow-promo-input" type="text" placeholder="TRAINEE15" class="flex-1 min-h-10 px-gutter-md py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md uppercase">
+                <button id="flow-apply-promo" type="button" class="min-h-10 px-gutter-md py-1 rounded bg-charcoal text-on-charcoal font-label text-label-sm">Apply</button>
+              </div>
+              <p id="flow-promo-msg" class="hidden font-body text-body-sm text-light-primary"></p>
+            </div>
+
+            <!-- Totals -->
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+              <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
+                <span>Training Session</span>
+                <span id="sum-session-price" class="font-mono tabular-nums">$45.00</span>
+              </div>
+              <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
+                <span>Custom Gear Subtotal</span>
+                <span id="sum-gear-price" class="font-mono tabular-nums">$24.00</span>
+              </div>
+              <div id="sum-discount-row" class="hidden flex items-center justify-between font-body text-body-md text-light-primary">
+                <span>Trainee Discount (15% off gear)</span>
+                <span id="sum-discount-val" class="font-mono tabular-nums">-$0.00</span>
+              </div>
+              <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
+                <span>Fulfillment</span>
+                <span id="sum-shipping-val" class="font-mono tabular-nums">FREE</span>
+              </div>
+              <div class="flex items-center justify-between font-title text-title-lg text-light-on-surface pt-gutter-sm border-t border-light-outline-variant">
+                <span>Total Due</span>
+                <span id="sum-total-val" class="font-mono tabular-nums">$69.00</span>
+              </div>
+            </div>
+
+            <!-- Trust Signal -->
+            <div class="p-gutter-sm rounded bg-light-surface-variant/60 flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">verified_user</span>
+              <span>UEFA A-Licensed Coach • Free 24h session reschedule</span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Final Confirmation View (Hidden until payment submitted) -->
+        <section id="final-confirmation-panel" class="hidden max-w-2xl mx-auto p-gutter-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-lg">
+          <div class="flex items-start gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-primary">Booking &amp; Order Confirmed</span>
+              <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface uppercase">You&#39;re Locked In On The Pitch</h2>
+              <p id="final-confirm-summary" class="font-body text-body-md text-light-on-surface-variant"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Session Confirmation</span>
+              <p id="final-session-code" class="font-mono text-title-lg text-light-primary tabular-nums">APX-8492</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Gear Order Reference</span>
+              <p id="final-order-code" class="font-mono text-title-lg text-light-on-surface tabular-nums">GEAR-50214</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-gutter-md">
+            <a href="../apex-pitch-academy/ApexPitchAcademy.html" class="flex-1 min-h-12 px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center">Return to Academy &amp; Store</a>
+            <button id="book-another-btn" type="button" class="min-h-12 px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg">Start Another Booking</button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="08c9cc4994b5aa23===../../images/gear_grip_socks.jpg|||fdbf6a4312222992===../../images/gear_starter_pack.jpg">
+    (function () {
+      const SESSIONS = [
+        { id: 'sess-1', title: 'Youth Ball Mastery & First Touch', day: 'Tue, Dec 8', time: '4:30 PM – 5:45 PM', pitch: 'North Turf Pitch 2', price: 45 },
+        { id: 'sess-2', title: '1-on-1 Technical & Weak-Foot Lab', day: 'Wed, Dec 9', time: '5:30 PM – 6:30 PM', pitch: 'Westfield Stadium', price: 95 },
+        { id: 'sess-3', title: 'College Tempo Scanning & Press Break', day: 'Thu, Dec 10', time: '7:00 PM – 8:30 PM', pitch: 'Westfield Stadium', price: 60 }
+      ];
+
+      let selectedSessionId = 'sess-1';
+      let gearItems = [
+        { id: 'prod-1', name: 'Apex Pro Grip Socks', size: 'M', price: 24, qty: 1, image: 'https://lh3.googleusercontent.com/aida/ALJJyrD5S79yNffG5J-JUkHNs0Eqm2I6hgR2Y3rWC3D2FTJzLHuZw-6EwMR9Aw5L5poh_spOZVw8sk9ahd3g5yWlogIdNMfQi3zHox8b4K2FQ7LlwHZj1gjbPhaMShRjtlXR1YEFZJUcbEXidT4_xkT4MCNZX9DPrlayep4rlAOlwS5ZvJ07NuSrIILRb4wNMBNUJYxaxF1OgPvZWdHtXroihmMu6Ng7lfI72FysRe9QTrkOHrr4bOFsICUhSQ' }
+      ];
+      let promoActive = false;
+      let fulfillment = 'pickup';
+      let currentStep = 1;
+
+      function setStep(step) {
+        currentStep = step;
+        [1, 2, 3].forEach(n => {
+          document.getElementById(`step-${n}-panel`).classList.toggle('hidden', n !== step);
+        });
+        document.querySelectorAll('.step-pill').forEach(pill => {
+          const n = Number(pill.getAttribute('data-step-jump'));
+          const active = n === step;
+          pill.className = active
+            ? 'step-pill w-full flex items-center gap-gutter-sm p-gutter-sm rounded bg-light-primary text-light-on-primary text-left transition-colors duration-state-change'
+            : 'step-pill w-full flex items-center gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low text-light-on-surface text-left transition-colors duration-state-change';
+        });
+      }
+
+      function renderSessionChoices() {
+        const container = document.getElementById('flow-session-list');
+        container.innerHTML = SESSIONS.map(s => {
+          const active = s.id === selectedSessionId;
+          return `
+            <button type="button" data-pick-sess="${s.id}" class="pick-sess-btn w-full p-gutter-md rounded-md text-left transition-colors duration-state-change flex items-center justify-between gap-gutter-md ${
+              active ? 'border-2 border-light-primary bg-light-surface-container-low' : 'border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary'
+            }">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-light-on-surface">${s.title}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">${s.day} • <span class="font-mono tabular-nums">${s.time}</span> • ${s.pitch}</span>
+              </div>
+              <span class="font-mono text-title-md text-light-primary tabular-nums shrink-0">$${s.price.toFixed(2)}</span>
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.pick-sess-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedSessionId = btn.getAttribute('data-pick-sess');
+            renderSessionChoices();
+            renderSummary();
+          });
+        });
+      }
+
+      function renderSummary() {
+        const s = SESSIONS.find(x => x.id === selectedSessionId);
+        document.getElementById('summary-session-card').innerHTML = `
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface">${s.title}</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">${s.day} • ${s.time}</p>
+              <p class="font-body text-body-sm text-light-primary">${s.pitch}</p>
+            </div>
+            <span class="font-mono text-title-md text-light-on-surface tabular-nums">$${s.price.toFixed(2)}</span>
+          </div>
+        `;
+
+        const gearList = document.getElementById('summary-gear-list');
+        gearList.innerHTML = gearItems.map((item, idx) => `
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="${item.image}" alt="${item.name}" class="w-10 h-10 rounded object-cover shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-body-md text-light-on-surface">${item.name}</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Size: ${item.size} • Qty: ${item.qty}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span class="font-mono text-body-md tabular-nums">$${(item.price * item.qty).toFixed(2)}</span>
+              <button type="button" data-rm-gear="${idx}" aria-label="Remove item" class="text-light-error font-label text-label-sm px-1">×</button>
+            </div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('[data-rm-gear]').forEach(b => {
+          b.addEventListener('click', () => {
+            gearItems.splice(Number(b.getAttribute('data-rm-gear')), 1);
+            renderSummary();
+          });
+        });
+
+        const gearSubtotal = gearItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+        const discount = promoActive ? gearSubtotal * 0.15 : 0;
+        const shipping = (fulfillment === 'shipping' && gearItems.length > 0) ? 6.99 : 0;
+        const total = s.price + (gearSubtotal - discount) + shipping;
+
+        document.getElementById('sum-session-price').textContent = `$${s.price.toFixed(2)}`;
+        document.getElementById('sum-gear-price').textContent = `$${gearSubtotal.toFixed(2)}`;
+        document.getElementById('sum-discount-row').classList.toggle('hidden', !promoActive || gearSubtotal === 0);
+        document.getElementById('sum-discount-val').textContent = `-$${discount.toFixed(2)}`;
+        document.getElementById('sum-shipping-val').textContent = shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`;
+        document.getElementById('sum-total-val').textContent = `$${total.toFixed(2)}`;
+        document.getElementById('pay-now-btn').textContent = `Pay $${total.toFixed(2)} & Confirm`;
+      }
+
+      document.querySelectorAll('[data-step-jump]').forEach(btn => {
+        btn.addEventListener('click', () => setStep(Number(btn.getAttribute('data-step-jump'))));
+      });
+      document.querySelectorAll('[data-go-step]').forEach(btn => {
+        btn.addEventListener('click', () => setStep(Number(btn.getAttribute('data-go-step'))));
+      });
+
+      document.getElementById('toggle-starter-pack-btn').addEventListener('click', (e) => {
+        const hasBundle = gearItems.some(i => i.id === 'prod-6');
+        if (hasBundle) {
+          gearItems = gearItems.filter(i => i.id !== 'prod-6');
+          e.target.textContent = 'Add Bundle';
+        } else {
+          gearItems.push({ id: 'prod-6', name: 'Trainee Starter Pack', size: 'Youth Kit', price: 118, qty: 1, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDmXh5rmN7SFQdLJvXzXgEqVxZeg9b_-9XQGdTMTaFt8tzxBSL5ku06ECn1fdn-sWdVjowgJZsrEnYcv_gfJfpQtCSK2BtIB2RfE6DeaB8oSHjoAtq7zOzaOY-XqVAWtDXMrjSB037x7oBuf2rWR-Fxd2-2_zxEjJtVmCl6-1dCOZVviaftMBLXHURKOL8Z6rK1pmCB-HkBkfMBFz2G9B9zN6ijXDZ8gpTPd3aqp3t0rm9tFr-jclBKYI8Z' });
+          e.target.textContent = 'Added ✓';
+        }
+        renderSummary();
+      });
+
+      document.querySelectorAll('.fulfill-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fulfillment = btn.getAttribute('data-fulfill');
+          document.querySelectorAll('.fulfill-opt').forEach(o => {
+            const active = o === btn;
+            o.className = active
+              ? 'fulfill-opt p-gutter-md rounded-md border-2 border-light-primary bg-light-surface-container-low text-left flex flex-col gap-gutter-xs'
+              : 'fulfill-opt p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-left flex flex-col gap-gutter-xs';
+          });
+          renderSummary();
+        });
+      });
+
+      function applyFlowPromo(code) {
+        const msg = document.getElementById('flow-promo-msg');
+        msg.classList.remove('hidden');
+        if (code.trim().toUpperCase() === 'TRAINEE15') {
+          promoActive = true;
+          msg.textContent = 'TRAINEE15 applied: 15% off custom gear.';
+        } else {
+          promoActive = false;
+          msg.textContent = 'Invalid code. Use TRAINEE15 for 15% off.';
+        }
+        renderSummary();
+      }
+
+      document.getElementById('flow-apply-promo').addEventListener('click', () => applyFlowPromo(document.getElementById('flow-promo-input').value));
+      document.getElementById('flow-quick-promo').addEventListener('click', () => {
+        document.getElementById('flow-promo-input').value = 'TRAINEE15';
+        applyFlowPromo('TRAINEE15');
+      });
+
+      function completeCheckout() {
+        const s = SESSIONS.find(x => x.id === selectedSessionId);
+        const player = document.getElementById('flow-player-name').value.trim() || 'Athlete';
+        const total = document.getElementById('sum-total-val').textContent;
+        document.getElementById('final-confirm-summary').textContent = `${player} is confirmed for ${s.title} (${s.day}, ${s.time} at ${s.pitch}). Total charged: ${total}.`;
+        document.getElementById('final-session-code').textContent = 'APX-' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('final-order-code').textContent = 'GEAR-' + Math.floor(10000 + Math.random() * 90000);
+        document.getElementById('checkout-workspace').classList.add('hidden');
+        document.getElementById('final-confirmation-panel').classList.remove('hidden');
+      }
+
+      document.getElementById('payment-form').addEventListener('submit', (e) => { e.preventDefault(); completeCheckout(); });
+      document.getElementById('express-apple-btn').addEventListener('click', completeCheckout);
+      document.getElementById('express-gpay-btn').addEventListener('click', completeCheckout);
+
+      document.getElementById('book-another-btn').addEventListener('click', () => {
+        document.getElementById('final-confirmation-panel').classList.add('hidden');
+        document.getElementById('checkout-workspace').classList.remove('hidden');
+        setStep(1);
+      });
+
+      renderSessionChoices();
+      renderSummary();
+      setStep(1);
+    })();
+  </script>
+
+
+</body></html>
